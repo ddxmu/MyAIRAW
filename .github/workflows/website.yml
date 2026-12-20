@@ -38,13 +38,13 @@ jobs:
           # when rebuilding an older app tag. PRs build their merge commit.
           ref: ${{ inputs.after-release && 'main' || github.sha }}
           persist-credentials: false
-      - uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
         with:
           hugo-version: '0.150.1'
           extended: true
       - name: Build website
         run: hugo --source website --minify --panicOnWarning
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || inputs.after-release)
         with:
           path: website/public
